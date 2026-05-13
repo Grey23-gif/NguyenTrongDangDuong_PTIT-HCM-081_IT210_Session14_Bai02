@@ -1,0 +1,9 @@
+1. Tại sao nếu không có Transaction, khi bước "Hoàn kho" bị lỗi
+(ví dụ: order.getProductId() trả về null), đơn hàng vẫn bị đổi trạng thái thành "CANCELLED"?
+
+Vì trong code đã setStatus thành "CANCELLED" nên khi update có thể sẽ thay đổi status trong khi
+getProduct trả về null
+
+2. Điều này gây thiệt hại gì cho kho hàng?
+
+Gây ra nhầm lẫn dữ liệu khi hàng chưa được hoàn về kho mà đã được ghi nhận đã hủy
